@@ -31,7 +31,10 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-4">
-                    <a href="https://github.com/haegolas/H-1" target="_blank" title="프로젝트 GitHub 저장소" class="text-zinc-400 hover:text-white transition">
+                    <a href="https://haegolas.itch.io/nyan-nyan-punch" target="_blank" rel="noopener noreferrer" title="itch.io WebGL 플레이" class="text-zinc-400 hover:text-amber-400 transition">
+                        <i class="fa-brands fa-itch-io text-2xl"></i>
+                    </a>
+                    <a href="https://github.com/haegolas/H-1" target="_blank" rel="noopener noreferrer" title="프로젝트 GitHub 저장소" class="text-zinc-400 hover:text-white transition">
                         <i class="fa-brands fa-github text-2xl"></i>
                     </a>
                 </div>
@@ -145,58 +148,83 @@
                             </div>
                             <div class="flex items-center justify-between">
                                 <span class="text-zinc-400 text-sm font-medium">개발 인원 / 플랫폼</span>
-                                <span class="bg-zinc-800 text-zinc-200 px-3 py-1 rounded-md text-xs font-semibold border border-zinc-700">1인 개발 / PC (Windows)</span>
+                                <span class="bg-zinc-800 text-zinc-200 px-3 py-1 rounded-md text-xs font-semibold border border-zinc-700">1인 개발 / PC · WebGL</span>
                             </div>
                         </div>
 
-                        <a href="https://github.com/haegolas/H-1" target="_blank" class="w-full group flex items-center justify-center gap-3 bg-white hover:bg-amber-400 text-black font-bold text-base py-4 px-6 rounded-xl transition duration-300 shadow-lg">
-                            <i class="fa-brands fa-github text-xl group-hover:scale-110 transition-transform"></i>
-                            GitHub 저장소 보러가기 (H-1)
-                        </a>
+                        <!-- Action Buttons: WebGL Play & GitHub -->
+                        <div class="space-y-3">
+                            <a href="https://haegolas.itch.io/nyan-nyan-punch" target="_blank" rel="noopener noreferrer" class="w-full group flex items-center justify-center gap-3 bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-base py-4 px-6 rounded-xl transition duration-300 shadow-lg shadow-amber-500/10">
+                                <i class="fa-solid fa-gamepad text-xl group-hover:scale-110 transition-transform"></i>
+                                WebGL 웹에서 바로 플레이 (itch.io)
+                            </a>
+
+                            <a href="https://github.com/haegolas/H-1" target="_blank" rel="noopener noreferrer" class="w-full group flex items-center justify-center gap-3 bg-white hover:bg-zinc-200 text-black font-bold text-base py-4 px-6 rounded-xl transition duration-300 shadow-lg">
+                                <i class="fa-brands fa-github text-xl group-hover:scale-110 transition-transform"></i>
+                                GitHub 저장소 보러가기 (H-1)
+                            </a>
+                        </div>
                     </div>
 
                     <!-- Right: Notes & Features -->
-                    <div class="lg:col-span-2 bg-zinc-900 p-8 rounded-2xl shadow-xl border border-zinc-800 h-full">
-                        <h3 class="text-2xl font-bold mb-6 flex items-center gap-3 text-white">
-                            <i class="fa-solid fa-microchip text-amber-400"></i>
-                            아키텍처 설계 및 주요 구현 기능
-                        </h3>
-                        
-                        <div class="space-y-6 text-zinc-300 leading-relaxed">
-                            <p class="text-zinc-300">
-                                폐쇄된 노후 공장 건물에 갇힌 고양이(<code class="text-amber-300 bg-black/50 px-1.5 py-0.5 rounded">player</code>)가 시각·청각 단서를 추론해 함정을 돌파하고, 상층부 쥐 무리 중 무작위 개체가 보유한 열쇠를 확보해 탈출하는 3D 탈출 액션 게임입니다.
-                            </p>
+                    <div class="lg:col-span-2 bg-zinc-900 p-8 rounded-2xl shadow-xl border border-zinc-800 h-full flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-6 flex items-center gap-3 text-white">
+                                <i class="fa-solid fa-microchip text-amber-400"></i>
+                                아키텍처 설계 및 주요 구현 기능
+                            </h3>
                             
-                            <ul class="space-y-5">
-                                <li class="flex items-start gap-3.5">
-                                    <i class="fa-solid fa-check text-amber-400 mt-1.5"></i>
-                                    <div>
-                                        <strong class="text-white text-base">데이터 주도 XML 대사 및 현지화 아키텍처 (<code class="text-xs text-zinc-400">SubtitleManager</code>):</strong>
-                                        <p class="text-sm mt-1 text-zinc-400">대사 텍스트를 C# 로직에서 완전히 분리해 외부 XML(<code class="text-zinc-300">Dialogue.xml</code>)로 관리하고, 런타임 <code class="text-zinc-300">Dictionary</code> 캐싱으로 빠른 조회 성능과 코드 수정 없는 다국어 확장성을 확보했습니다.</p>
-                                    </div>
-                                </li>
-                                <li class="flex items-start gap-3.5">
-                                    <i class="fa-solid fa-check text-amber-400 mt-1.5"></i>
-                                    <div>
-                                        <strong class="text-white text-base">월드 상태 스냅샷 기반 세이브/로드 직렬화 (<code class="text-xs text-zinc-400">TitleCanvasManager</code>):</strong>
-                                        <p class="text-sm mt-1 text-zinc-400">플레이어 좌표, 퀘스트 진행 문구, 처치된 쥐 ID 목록, 열쇠 보유 개체, 개방된 문 및 함정 발동 여부까지 <code class="text-zinc-300">JsonUtility</code>로 외부 파일에 직렬화하여 중단 시점부터 완벽한 상태 복원을 구현했습니다.</p>
-                                    </div>
-                                </li>
-                                <li class="flex items-start gap-3.5">
-                                    <i class="fa-solid fa-check text-amber-400 mt-1.5"></i>
-                                    <div>
-                                        <strong class="text-white text-base">New Input System & UI Toolkit 기반 이벤트 분리:</strong>
-                                        <p class="text-sm mt-1 text-zinc-400">프레임 폴링 대신 입력 액션 이벤트와 <code class="text-zinc-300">Action</code> 델리게이트를 활용해 입력 처리, 게임 로직, HUD 표현 계층 간의 결합도를 낮췄습니다.</p>
-                                    </div>
-                                </li>
-                                <li class="flex items-start gap-3.5">
-                                    <i class="fa-solid fa-check text-amber-400 mt-1.5"></i>
-                                    <div>
-                                        <strong class="text-white text-base">동적 퍼즐 기믹 및 랜덤 드롭 알고리즘 (<code class="text-xs text-zinc-400">RatNPC</code>, <code class="text-xs text-zinc-400">SwingDoor</code>):</strong>
-                                        <p class="text-sm mt-1 text-zinc-400">사라지는 발판, 배전함 활성화, 양문형 힌지 피벗 동기화 회전, 그리고 매 플레이마다 무작위 1개체에게 열쇠 권한을 동적 할당하는 로직을 설계했습니다.</p>
-                                    </div>
-                                </li>
-                            </ul>
+                            <div class="space-y-6 text-zinc-300 leading-relaxed">
+                                <p class="text-zinc-300">
+                                    폐쇄된 노후 공장 건물에 갇힌 고양이(<code class="text-amber-300 bg-black/50 px-1.5 py-0.5 rounded">player</code>)가 시각·청각 단서를 추론해 함정을 돌파하고, 상층부 쥐 무리 중 무작위 개체가 보유한 열쇠를 확보해 탈출하는 3D 탈출 액션 게임입니다.
+                                </p>
+                                
+                                <ul class="space-y-5">
+                                    <li class="flex items-start gap-3.5">
+                                        <i class="fa-solid fa-check text-amber-400 mt-1.5"></i>
+                                        <div>
+                                            <strong class="text-white text-base">데이터 주도 XML 대사 및 현지화 아키텍처 (<code class="text-xs text-zinc-400">SubtitleManager</code>):</strong>
+                                            <p class="text-sm mt-1 text-zinc-400">대사 텍스트를 C# 로직에서 완전히 분리해 외부 XML(<code class="text-zinc-300">Dialogue.xml</code>)로 관리하고, 런타임 <code class="text-zinc-300">Dictionary</code> 캐싱으로 빠른 조회 성능과 코드 수정 없는 다국어 확장성을 확보했습니다.</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3.5">
+                                        <i class="fa-solid fa-check text-amber-400 mt-1.5"></i>
+                                        <div>
+                                            <strong class="text-white text-base">월드 상태 스냅샷 기반 세이브/로드 직렬화 (<code class="text-xs text-zinc-400">TitleCanvasManager</code>):</strong>
+                                            <p class="text-sm mt-1 text-zinc-400">플레이어 좌표, 퀘스트 진행 문구, 처치된 쥐 ID 목록, 열쇠 보유 개체, 개방된 문 및 함정 발동 여부까지 <code class="text-zinc-300">JsonUtility</code>로 외부 파일에 직렬화하여 중단 시점부터 완벽한 상태 복원을 구현했습니다.</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3.5">
+                                        <i class="fa-solid fa-check text-amber-400 mt-1.5"></i>
+                                        <div>
+                                            <strong class="text-white text-base">New Input System & UI Toolkit 기반 이벤트 분리:</strong>
+                                            <p class="text-sm mt-1 text-zinc-400">프레임 폴링 대신 입력 액션 이벤트와 <code class="text-zinc-300">Action</code> 델리게이트를 활용해 입력 처리, 게임 로직, HUD 표현 계층 간의 결합도를 낮췄습니다.</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-3.5">
+                                        <i class="fa-solid fa-check text-amber-400 mt-1.5"></i>
+                                        <div>
+                                            <strong class="text-white text-base">동적 퍼즐 기믹 및 랜덤 드롭 알고리즘 (<code class="text-xs text-zinc-400">RatNPC</code>, <code class="text-xs text-zinc-400">SwingDoor</code>):</strong>
+                                            <p class="text-sm mt-1 text-zinc-400">사라지는 발판, 배전함 활성화, 양문형 힌지 피벗 동기화 회전, 그리고 매 플레이마다 무작위 1개체에게 열쇠 권한을 동적 할당하는 로직을 설계했습니다.</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Embedded itch.io Game Widget (Dark Theme) -->
+                        <div class="mt-8 pt-6 border-t border-zinc-800">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
+                                    <i class="fa-brands fa-itch-io"></i> WebGL Build Launchpad
+                                </span>
+                                <span class="text-xs text-zinc-500">별도 설치 없이 브라우저에서 즉시 실행 가능</span>
+                            </div>
+                            <div class="w-full overflow-x-auto flex justify-center bg-black/50 p-3 rounded-xl border border-zinc-800">
+                                <iframe frameborder="0" src="https://itch.io/embed/5605809?dark=true" width="552" height="167" class="max-w-full rounded-lg">
+                                    <a href="https://haegolas.itch.io/nyan-nyan-punch">Nyan Nyan Punch by haegolas</a>
+                                </iframe>
+                            </div>
                         </div>
                     </div>
 
@@ -318,7 +346,7 @@
                             </div>
                             <div>
                                 <p class="text-xs font-semibold text-zinc-500 uppercase tracking-wider">GitHub Repository</p>
-                                <a href="https://github.com/haegolas/H-1" target="_blank" class="text-base text-zinc-200 hover:text-amber-400 transition font-medium">https://github.com/haegolas/H-1</a>
+                                <a href="https://github.com/haegolas/H-1" target="_blank" rel="noopener noreferrer" class="text-base text-zinc-200 hover:text-amber-400 transition font-medium">https://github.com/haegolas/H-1</a>
                             </div>
                         </div>
                     </div>
@@ -327,19 +355,22 @@
                 <!-- Quick Links / Action -->
                 <div class="flex flex-col md:items-end justify-center">
                     <div class="bg-zinc-900/80 border border-zinc-800 p-6 rounded-2xl max-w-sm w-full">
-                        <h3 class="text-lg font-bold text-white mb-2">프로젝트 자료 및 소스코드</h3>
+                        <h3 class="text-lg font-bold text-white mb-2">프로젝트 자료 및 웹 플레이</h3>
                         <p class="text-xs text-zinc-400 mb-5 leading-relaxed">
-                            발표용 포트폴리오 자료와 전체 C# 스크립트, XML 대사 데이터는 아래 링크에서 바로 확인하실 수 있습니다.
+                            발표용 포트폴리오 자료와 실제 WebGL 게임 빌드, 전체 C# 스크립트 및 XML 대사 데이터는 아래 링크에서 바로 확인하실 수 있습니다.
                         </p>
                         <div class="space-y-3">
-                            <a href="portfolio.pdf" target="_blank" class="w-full bg-amber-400 hover:bg-amber-300 text-black text-sm font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
-                                <i class="fa-solid fa-file-pdf text-base"></i> 포트폴리오 발표자료 (PDF)
+                            <a href="https://haegolas.itch.io/nyan-nyan-punch" target="_blank" rel="noopener noreferrer" class="w-full bg-amber-400 hover:bg-amber-300 text-black text-sm font-extrabold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
+                                <i class="fa-solid fa-gamepad text-base"></i> WebGL 웹 플레이 (itch.io)
+                            </a>
+                            <a href="portfolio.pdf" target="_blank" class="w-full bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 border border-zinc-700">
+                                <i class="fa-solid fa-file-pdf text-base text-amber-400"></i> 포트폴리오 발표자료 (PDF)
                             </a>
                             <div class="flex gap-3">
-                                <a href="https://github.com/haegolas/H-1" target="_blank" class="flex-1 bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 border border-zinc-700">
+                                <a href="https://github.com/haegolas/H-1" target="_blank" rel="noopener noreferrer" class="flex-1 bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 border border-zinc-700">
                                     <i class="fa-brands fa-github text-lg"></i> H-1 저장소
                                 </a>
-                                <a href="https://github.com/haegolas" target="_blank" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white text-sm font-semibold py-3 px-4 rounded-xl transition flex items-center justify-center border border-zinc-700" title="GitHub 프로필">
+                                <a href="https://github.com/haegolas" target="_blank" rel="noopener noreferrer" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white text-sm font-semibold py-3 px-4 rounded-xl transition flex items-center justify-center border border-zinc-700" title="GitHub 프로필">
                                     <i class="fa-solid fa-user"></i>
                                 </a>
                             </div>
